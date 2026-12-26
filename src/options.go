@@ -1547,6 +1547,8 @@ func parseTheme(defaultTheme *tui.ColorTheme, str string) (*tui.ColorTheme, *tui
 				mergeAttr(&theme.AltGutter)
 			case "hl":
 				mergeAttr(&theme.Match)
+			case "hl-bg":
+				mergeAttr(&theme.MatchBg)
 			case "current-hl", "hl+":
 				mergeAttr(&theme.CurrentMatch)
 			case "selected-hl":

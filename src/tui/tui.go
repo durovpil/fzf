@@ -514,6 +514,7 @@ type ColorTheme struct {
 	InputBorder      ColorAttr
 	InputLabel       ColorAttr
 	Match            ColorAttr
+	MatchBg          ColorAttr
 	Current          ColorAttr
 	CurrentMatch     ColorAttr
 	Spinner          ColorAttr
@@ -1014,6 +1015,7 @@ func init() {
 		DarkBg:      defaultColor,
 		Prompt:      defaultColor,
 		Match:       defaultColor,
+		MatchBg:     defaultColor,
 		Spinner:     defaultColor,
 		Info:        defaultColor,
 		Pointer:     defaultColor,
@@ -1072,6 +1074,7 @@ func init() {
 		DarkBg:           undefined,
 		Prompt:           undefined,
 		Match:            undefined,
+		MatchBg:          undefined,
 		Current:          undefined,
 		CurrentMatch:     undefined,
 		Spinner:          undefined,
@@ -1123,6 +1126,7 @@ func init() {
 		DarkBg:           ColorAttr{colGrey, AttrUndefined},
 		Prompt:           ColorAttr{colBlue, AttrUndefined},
 		Match:            ColorAttr{colGreen, AttrUndefined},
+		MatchBg:          undefined,
 		Current:          ColorAttr{colBrightWhite, AttrUndefined},
 		CurrentMatch:     ColorAttr{colBrightGreen, AttrUndefined},
 		Spinner:          ColorAttr{colGreen, AttrUndefined},
@@ -1174,6 +1178,7 @@ func init() {
 		DarkBg:           ColorAttr{236, AttrUndefined},
 		Prompt:           ColorAttr{110, AttrUndefined},
 		Match:            ColorAttr{108, AttrUndefined},
+		MatchBg:          undefined,
 		Current:          ColorAttr{254, AttrUndefined},
 		CurrentMatch:     ColorAttr{151, AttrUndefined},
 		Spinner:          ColorAttr{148, AttrUndefined},
@@ -1225,6 +1230,7 @@ func init() {
 		DarkBg:           ColorAttr{251, AttrUndefined},
 		Prompt:           ColorAttr{25, AttrUndefined},
 		Match:            ColorAttr{66, AttrUndefined},
+		MatchBg:          undefined,
 		Current:          ColorAttr{237, AttrUndefined},
 		CurrentMatch:     ColorAttr{23, AttrUndefined},
 		Spinner:          ColorAttr{65, AttrUndefined},
@@ -1308,6 +1314,7 @@ func InitTheme(theme *ColorTheme, baseTheme *ColorTheme, boldify bool, forceBlac
 	// Resolve ListFg/ListBg early so Current and Selected can inherit from them.
 	theme.ListFg = o(theme.Fg, theme.ListFg)
 	theme.ListBg = o(theme.Bg, theme.ListBg)
+	theme.MatchBg = o(theme.ListBg, theme.MatchBg)
 	// Inherit from 'list-fg', so that we don't have to write 'current-fg:dim'
 	// e.g. fzf --delimiter / --nth -1 --color fg:dim,nth:regular
 	current := theme.Current
@@ -1438,7 +1445,7 @@ func initPalette(theme *ColorTheme) {
 	ColInput = pair(theme.Input, theme.InputBg)
 	ColGhost = pair(theme.Ghost, theme.InputBg)
 	ColDisabled = pair(theme.Disabled, theme.InputBg)
-	ColMatch = pair(theme.Match, theme.ListBg)
+	ColMatch = pair(theme.Match, theme.MatchBg)
 	ColSelectedMatch = pair(theme.SelectedMatch, theme.SelectedBg)
 	ColPointer = pair(theme.Pointer, theme.Gutter)
 	ColPointerEmpty = pair(blank, theme.Gutter)
